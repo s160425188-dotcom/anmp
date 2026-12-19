@@ -37,6 +37,10 @@ class EditHabitFragment : Fragment(), EditHabitListener {
 
         binding.listener = this
 
+        binding.toolbarEditHabit.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
+
         val iconOptions = listOf("Water", "Fitness", "Read", "Meditation")
         val spinnerAdapter = ArrayAdapter(
             requireContext(),

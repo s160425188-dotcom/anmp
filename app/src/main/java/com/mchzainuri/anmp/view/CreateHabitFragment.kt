@@ -20,6 +20,9 @@ class CreateHabitFragment : Fragment(R.layout.fragment_create_habit) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentCreateHabitBinding.bind(view)
 
+        binding.toolbarCreateHabit.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
 
         val iconOptions = listOf("Water", "Fitness", "Read", "Meditation")
         val spinnerAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, iconOptions)
@@ -44,7 +47,7 @@ class CreateHabitFragment : Fragment(R.layout.fragment_create_habit) {
                 else -> R.drawable.ic_meditation
             }
 
-            viewModel.addHabit(name, desc, goalStr.toInt(), unit, iconResId)
+            viewModel.addHabit(name, desc, goalStr.toIntOrNull() ?: 0, unit, iconResId)
             findNavController().popBackStack()
         }
     }

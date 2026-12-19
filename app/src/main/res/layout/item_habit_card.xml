@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+        <import type="android.view.View" />
         <variable
             name="habit"
             type="com.mchzainuri.anmp.model.Habit" />
@@ -34,21 +35,39 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:src="@android:drawable/ic_menu_compass" />
 
-            <TextView
-                android:id="@+id/tvHabitTitle"
+            <!-- Judul dan Centang Hijau dibungkus LinearLayout agar menempel rapi -->
+            <LinearLayout
+                android:id="@+id/layoutTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_marginEnd="8dp"
-                android:onClick="@{() -> listener.onTitleClick(habit)}"
-                android:text="@{habit.name}"
-                android:textColor="#000000"
-                android:textSize="18sp"
-                android:textStyle="bold"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
                 app:layout_constraintEnd_toStartOf="@+id/tvStatus"
                 app:layout_constraintStart_toEndOf="@+id/imgIcon"
-                app:layout_constraintTop_toTopOf="@+id/imgIcon"
-                tools:text="Drink Water" />
+                app:layout_constraintTop_toTopOf="@+id/imgIcon">
+
+                <TextView
+                    android:id="@+id/tvHabitTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> listener.onTitleClick(habit)}"
+                    android:text="@{habit.name}"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Drink Water" />
+
+                <ImageView
+                    android:id="@+id/imgCompletedCheck"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="6dp"
+                    android:src="@drawable/ic_check_circle"
+                    android:visibility="@{habit.completed ? View.VISIBLE : View.GONE}"
+                    tools:visibility="visible" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvHabitDesc"
@@ -58,9 +77,9 @@
                 android:text="@{habit.description}"
                 android:textColor="#757575"
                 android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="@+id/tvHabitTitle"
-                app:layout_constraintStart_toStartOf="@+id/tvHabitTitle"
-                app:layout_constraintTop_toBottomOf="@+id/tvHabitTitle"
+                app:layout_constraintEnd_toEndOf="@+id/layoutTitle"
+                app:layout_constraintStart_toStartOf="@+id/layoutTitle"
+                app:layout_constraintTop_toBottomOf="@+id/layoutTitle"
                 tools:text="Stay hydrated throughout the day" />
 
             <TextView
@@ -75,7 +94,7 @@
                 android:textSize="11sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/tvHabitTitle"
+                app:layout_constraintTop_toTopOf="@+id/layoutTitle"
                 tools:text="In Progress" />
 
             <TextView
