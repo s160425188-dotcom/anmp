@@ -35,7 +35,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 tools:src="@android:drawable/ic_menu_compass" />
 
-            <!-- Judul dan Centang Hijau dibungkus LinearLayout agar menempel rapi -->
+
             <LinearLayout
                 android:id="@+id/layoutTitle"
                 android:layout_width="0dp"

@@ -6,7 +6,7 @@
     android:background="#F5F5F5"
     android:orientation="vertical">
 
-    <!-- Toolbar berada di paling atas, di luar ScrollView -->
+
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarCreateHabit"
         android:layout_width="match_parent"
